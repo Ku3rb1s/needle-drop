@@ -2,6 +2,9 @@
 
 Die Versionsnummer steht in `js/quiz.js` (`APP_VERSION`) und unten in den Einstellungen. In `index.html` bei jedem Update auch `?v=` an CSS/JS-Dateien erhöhen.
 
+## 1.16.35 – 29.11.2026
+- Tägliche Challenge: „Explizite Songs ausblenden“ gilt dort nicht mehr – die Challenge ist für alle gleich (wie in der iPhone-App)
+
 ## 1.16.34 – 28.11.2026
 - Neu: 5 Songs pro Runde als Standard (schneller durch). Die Bestenliste wertet jetzt Runden mit 5 Songs und startet dafür neu. Wer lieber 10, 15 oder 20 Songs spielt, stellt das in den Spielregeln ein – zählt dann aber nicht für die Bestenliste
 

@@ -204,6 +204,7 @@
     "Kategorien": "Categorías",
     "Kein gültiger Link – bitte einen Spotify- oder Deezer-Link einfügen.": "Enlace no válido – pega un enlace de Spotify o Deezer.",
     "Keine Songs mit „Explicit“-Kennzeichnung": "Ninguna canción marcada como «explicit»",
+    "Keine Songs mit „Explicit“-Kennzeichnung – außer in der Täglichen Challenge, die für alle gleich ist": "Ninguna canción marcada como «explicit», excepto en el reto diario, que es igual para todos",
     "Keiner der Songs ließ sich laden. Versuch es gleich nochmal oder nimm eine andere Kategorie.": "No se pudo cargar ninguna canción. Inténtalo de nuevo en un momento o elige otra categoría.",
     "Klassiker und große Hymnen": "Clásicos y grandes himnos",
     "Klassisch": "Clásico",

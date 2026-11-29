@@ -204,6 +204,7 @@
     "Kategorien": "Kategorier",
     "Kein gültiger Link – bitte einen Spotify- oder Deezer-Link einfügen.": "Ugyldig lenke – lim inn en Spotify- eller Deezer-lenke.",
     "Keine Songs mit „Explicit“-Kennzeichnung": "Ingen sanger merket «explicit»",
+    "Keine Songs mit „Explicit“-Kennzeichnung – außer in der Täglichen Challenge, die für alle gleich ist": "Ingen sanger merket «explicit» – unntatt i dagens utfordring, som er lik for alle",
     "Keiner der Songs ließ sich laden. Versuch es gleich nochmal oder nimm eine andere Kategorie.": "Ingen av sangene kunne lastes. Prøv igjen om litt eller velg en annen kategori.",
     "Klassiker und große Hymnen": "Klassikere og store hymner",
     "Klassisch": "Klassisk",

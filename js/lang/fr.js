@@ -204,6 +204,7 @@
     "Kategorien": "Catégories",
     "Kein gültiger Link – bitte einen Spotify- oder Deezer-Link einfügen.": "Lien non valide – colle un lien Spotify ou Deezer.",
     "Keine Songs mit „Explicit“-Kennzeichnung": "Aucun titre marqué « explicit »",
+    "Keine Songs mit „Explicit“-Kennzeichnung – außer in der Täglichen Challenge, die für alle gleich ist": "Aucun titre marqué « explicit » – sauf dans le défi du jour, identique pour tous",
     "Keiner der Songs ließ sich laden. Versuch es gleich nochmal oder nimm eine andere Kategorie.": "Aucun titre n'a pu être chargé. Réessaie dans un instant ou choisis une autre catégorie.",
     "Klassiker und große Hymnen": "Classiques et grands hymnes",
     "Klassisch": "Classique",

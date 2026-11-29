@@ -205,6 +205,7 @@
     "Kategorien": "Categories",
     "Kein gültiger Link – bitte einen Spotify- oder Deezer-Link einfügen.": "Not a valid link – paste a Spotify or Deezer link.",
     "Keine Songs mit „Explicit“-Kennzeichnung": "No songs labeled “explicit”",
+    "Keine Songs mit „Explicit“-Kennzeichnung – außer in der Täglichen Challenge, die für alle gleich ist": "No songs labeled “explicit” – except in the daily challenge, which is the same for everyone",
     "Keiner der Songs ließ sich laden. Versuch es gleich nochmal oder nimm eine andere Kategorie.": "None of the songs could be loaded. Try again in a moment or pick another category.",
     "Klassiker und große Hymnen": "Classics and big anthems",
     "Klassisch": "Classic",

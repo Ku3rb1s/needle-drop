@@ -1,5 +1,5 @@
 /* Needle Drop – Spielablauf und Anzeige */
-const APP_VERSION = '1.16.34', APP_DATE = '28.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.16.35', APP_DATE = '29.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -189,7 +189,8 @@ function prepare(r) {
     let t = r.track;
     if (t.sp) t = r.track = await Spot.match(t);            // Spotify-Song → passender Deezer-Song
     else if (t.stub || !t.preview) t = r.track = await DZ.track(t.id);
-    if (opt.clean && t.explicit_lyrics) throw new Error('explizit'); // Billionärs-Liste kennt das erst hier
+    // Billionärs-Liste kennt das erst hier. Tägliche Challenge: immer alle Songs – sie ist für alle gleich (wie in der App)
+    if (opt.clean && t.explicit_lyrics && !G?.daily) throw new Error('explizit');
     try { r.buf = await Snip.load(t.preview); }
     catch { t = r.track = await DZ.track(t.id); r.buf = await Snip.load(t.preview); }
     r.offset = Snip.findStart(r.buf, rule("startMode"), STEPS[STEPS.length - 1]);
