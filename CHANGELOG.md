@@ -2,6 +2,9 @@
 
 Die Versionsnummer steht in `js/quiz.js` (`APP_VERSION`) und unten in den Einstellungen. In `index.html` bei jedem Update auch `?v=` an CSS/JS-Dateien erhöhen.
 
+## 1.16.36 – 29.11.2026
+- Browser-Kürzel (⌘1–4) wählen keine Antwort mehr; verständliche Meldung statt englischer Browser-Fehler; Hinweise werden vorgelesen; Statistik über mehrere Geräte zählt dieses Gerät mit
+
 ## 1.16.35 – 29.11.2026
 - Tägliche Challenge: „Explizite Songs ausblenden“ gilt dort nicht mehr – die Challenge ist für alle gleich (wie in der iPhone-App)
 

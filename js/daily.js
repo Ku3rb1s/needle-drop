@@ -89,7 +89,7 @@ const Daily = (() => {
       if (G && !G.rounds.length) throw new Error(tx('Die Challenge konnte nicht geladen werden. Prüf die Verbindung und versuch es nochmal.'));
       saveRun();   // ab dem ersten Song zählt sie als gespielt
     } catch (e) {
-      toast(e.message || tx('Challenge konnte nicht geladen werden'));
+      toast(e && e.message && !(e instanceof TypeError || e instanceof SyntaxError) ? e.message : tx('Challenge konnte nicht geladen werden'));
       G = null; show('home');
     } finally { busy = false; loading(false); }
   }

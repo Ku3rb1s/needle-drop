@@ -1,5 +1,5 @@
 /* Needle Drop – Spielablauf und Anzeige */
-const APP_VERSION = '1.16.35', APP_DATE = '29.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.16.36', APP_DATE = '29.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -312,7 +312,7 @@ async function startGame() {
     if (!G) return;
     if (!G.rounds.length) throw new Error(tx('Keiner der Songs ließ sich laden. Versuch es gleich nochmal oder nimm eine andere Kategorie.'));
   } catch (e) {
-    toast(e.message || tx('Fehler beim Laden'));
+    toast(e && e.message && !(e instanceof TypeError || e instanceof SyntaxError) ? e.message : tx('Fehler beim Laden'));   // Browser-Fehlertexte („Failed to fetch“, JSON) nicht zeigen – eigene (tx) schon
     G = null; show('home');
   } finally { busy = false; loading(false); }
 }
@@ -1316,6 +1316,7 @@ gi.addEventListener('blur', () => setTimeout(closeSuggest, 150));
 document.addEventListener('keydown', e => {
   if ($('#game').classList.contains('hidden') || e.target === gi || sheet.open || $('#dlgAsk').open) return;
   if (e.target.matches?.('input,select,textarea')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;   // Browser-Kürzel (⌘1–4, Strg+A …) nicht als Antwort werten
   if (e.code === 'Space') { e.preventDefault(); R()?.done ? nextRound() : $('#disc').click(); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); setVol(opt.vol + 5); }
   else if (e.key === 'ArrowDown') { e.preventDefault(); setVol(opt.vol - 5); }
