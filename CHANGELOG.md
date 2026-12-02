@@ -2,6 +2,12 @@
 
 Die Versionsnummer steht in `js/quiz.js` (`APP_VERSION`) und unten in den Einstellungen. In `index.html` bei jedem Update auch `?v=` an CSS/JS-Dateien erhöhen.
 
+## 1.16.37 – 02.12.2026
+- Rekord und Bestenliste nutzen die Einstellungen vom Spielstart (Umstellen mitten im Spiel gilt wirklich erst ab dem nächsten)
+- „Alles löschen“ lässt Design und Sprache (gelten für alle Spiele) stehen
+- „Nächste Challenge in …“ stimmt auch an Tagen der Zeitumstellung
+- Lösch-Rückfragen sagen, dass mit Code auf allen Geräten gelöscht wird
+
 ## 1.16.36 – 29.11.2026
 - Browser-Kürzel (⌘1–4) wählen keine Antwort mehr; verständliche Meldung statt englischer Browser-Fehler; Hinweise werden vorgelesen; Statistik über mehrere Geräte zählt dieses Gerät mit
 

@@ -373,5 +373,7 @@
     "Aus dem Adventskalender": "Del calendario de Adviento",
     // Töne und Vibration (Jukebox)
     "Töne und Vibration stellst du in der Jukebox ein.": "Los sonidos y la vibración se ajustan en la Jukebox.",
+    "Statistik löschen – auf all deinen Geräten mit diesem Code?": "¿Borrar las estadísticas en todos tus dispositivos con este código?",
+    "Alle Rekorde löschen – auf all deinen Geräten mit diesem Code?": "¿Borrar todos los récords en todos tus dispositivos con este código?",
   },
 };

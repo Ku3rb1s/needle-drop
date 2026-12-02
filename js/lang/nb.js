@@ -373,5 +373,7 @@
     "Aus dem Adventskalender": "Fra julekalenderen",
     // Töne und Vibration (Jukebox)
     "Töne und Vibration stellst du in der Jukebox ein.": "Lyder og vibrasjon stiller du inn i Jukeboxen.",
+    "Statistik löschen – auf all deinen Geräten mit diesem Code?": "Slette statistikken – på alle enhetene dine med denne koden?",
+    "Alle Rekorde löschen – auf all deinen Geräten mit diesem Code?": "Slette alle rekorder – på alle enhetene dine med denne koden?",
   },
 };

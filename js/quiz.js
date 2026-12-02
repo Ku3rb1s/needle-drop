@@ -1,5 +1,5 @@
 /* Needle Drop – Spielablauf und Anzeige */
-const APP_VERSION = '1.16.36', APP_DATE = '29.11.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.16.37', APP_DATE = '02.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -304,7 +304,8 @@ async function startGame() {
     if (pool.length < 3) throw new Error(tx('Zu wenige abspielbare Songs in dieser Quelle.'));
     const cand = pickTracks(pool, opt.diff, opt.count);
     STEPS = LADDERS[opt.ladder] || LADDERS.classic;
-    G = { cat, cand, pool, next: 0, rounds: [], i: -1, score: 0, n: Math.min(opt.count, cand.length) };
+    // Rekord-Schlüssel, Bestenlisten-Regeln und Stufe beim Start festhalten – Einstellungen „gelten ab dem nächsten Spiel“
+    G = { cat, cand, pool, next: 0, rounds: [], i: -1, score: 0, n: Math.min(opt.count, cand.length), key: bestKey(cat.id), lb: lbCounts(), diff: opt.diff };
     setCat(cat.color);
     show('game');
     busy = false;
@@ -487,7 +488,7 @@ function endGame() {
   if (G.daily) return Daily.finish();
   Daily.resetEnd();
   const max = G.n * PTS[0];
-  const key = bestKey(G.cat.id);
+  const key = G.key || bestKey(G.cat.id);
   const best = LS.get(key, 0);
   const isBest = G.cat.id !== 'custom' && G.score > best;
   if (isBest) LS.set(key, G.score);
@@ -495,19 +496,19 @@ function endGame() {
   recordStats(G);
   const freshAch = checkAch(G);
   lastResult = {
-    title: G.cat.name, sub: DIFF[opt.diff].label + modeSuffix(), score: G.score, found, n: G.n, max,
+    title: G.cat.name, sub: DIFF[G.diff || opt.diff].label + modeSuffix(), score: G.score, found, n: G.n, max,
     items: G.rounds.map(r => ({ t: showTitle(r.track), a: r.track.artist?.name || '', c: r.track.album?.cover_medium || '', e: emojiRow(r), p: r.pts })),
     text: shareText(),
   };
   if (found === G.n && G.n >= 5) confetti(140);
-  $('#endCat').textContent = `${G.cat.name} · ${DIFF[opt.diff].label}` + modeSuffix();
+  $('#endCat').textContent = `${G.cat.name} · ${DIFF[G.diff || opt.diff].label}` + modeSuffix();
   $('#endFound').textContent = tx('{a} von {b} erkannt', { a: found, b: G.n });
   window.countUp ? countUp($('#endScore'), G.score, fmtN) : $('#endScore').textContent = fmtN(G.score);
   $('#endSub').textContent = tx('von {n} möglichen', { n: fmtN(max) }) + (isBest ? ' · 🏆 ' + tx('Neuer Rekord!') : best ? ' · ' + tx('Rekord {n}', { n: fmtN(best) }) : '');
   // Bestenliste: Link zur Wertung dieser Kategorie – oder Hinweis, warum dieses Spiel nicht zählt
-  const counts = G.cat.id !== 'custom' && lbCounts();
+  const counts = G.cat.id !== 'custom' && (G.lb ?? lbCounts());
   $('#endLb').classList.toggle('hidden', G.cat.id === 'custom');
-  $('#endLb').href = LB_PAGE + 'high/' + G.cat.id + '.' + opt.diff;
+  $('#endLb').href = LB_PAGE + 'high/' + G.cat.id + '.' + (G.diff || opt.diff);
   $('#endLbT').textContent = isBest && counts ? tx('Neuer Rekord – zur Bestenliste') : tx('Zur Bestenliste');
   $('#endLbNote').classList.toggle('hidden', G.cat.id === 'custom' || counts);
   $('#endList').innerHTML = G.rounds.map(r => `
@@ -530,7 +531,7 @@ function emojiRow(r) {
 
 const modeLabel = () => opt.mode === 'crazy' ? FX_NAMES[opt.fx] : MODES[opt.mode].label;
 const modeSuffix = () => opt.mode === 'standard' ? '' : ` · ${MODES[opt.mode].icon} ${tx(modeLabel())}`;
-const shareText = () => `🎵 Needle Drop – ${G.cat.name} (${DIFF[opt.diff].label}${modeSuffix()})\n${tx('{n} Punkte', { n: fmtN(G.score) })}\n${G.rounds.map(emojiRow).join('\n')}${Profile.tag() ? '\n' + Profile.tag() : ''}\nhttps://jukeboxquiz.de/needle-drop/`;
+const shareText = () => `🎵 Needle Drop – ${G.cat.name} (${DIFF[G.diff || opt.diff].label}${modeSuffix()})\n${tx('{n} Punkte', { n: fmtN(G.score) })}\n${G.rounds.map(emojiRow).join('\n')}${Profile.tag() ? '\n' + Profile.tag() : ''}\nhttps://jukeboxquiz.de/needle-drop/`;
 
 /* ---------- Erfolge ---------- */
 // [id, Symbol, Name, Beschreibung] – gleicher Aufbau wie in Gold Record. Gespeichert unter mq.ach als { id: Datum },
@@ -628,7 +629,7 @@ function renderStats() {
     ${S.best.length ? `<div class="group-h">${tx('Schnellste Treffer')}</div>
     <div class="group">${S.best.map(b => `<div class="cell"><span class="grow">${esc(b.t)}<span class="sub">${esc(b.a)} · ${esc(CATS.find(c => c.id === b.cat)?.name || b.cat)}</span></span><b>${fmtS(b.s)}</b></div>`).join('')}</div>` : ''}
     <div class="group" style="margin-top:22px"><button class="cell tap danger" id="btnResetStats"><span class="grow">${tx('Statistik zurücksetzen')}</span></button></div>`;
-  $('#btnResetStats').onclick = async () => { if (await ask(tx('Statistik auf diesem Gerät löschen?'), { ok: tx('Löschen'), danger: true })) { LS.set('stats', null); Sync.reset('mq.stats'); renderStats(); } };
+  $('#btnResetStats').onclick = async () => { if (await ask(tx(Sync.status?.().connected ? 'Statistik löschen – auf all deinen Geräten mit diesem Code?' : 'Statistik auf diesem Gerät löschen?'), { ok: tx('Löschen'), danger: true })) { LS.set('stats', null); Sync.reset('mq.stats'); renderStats(); } };
 }
 
 /* ---------- Ergebnis als Bild (Instagram-Story-Format) ---------- */
@@ -1206,12 +1207,13 @@ $('#setLadder').onclick = e => {
 };
 $('#btnResetAll').onclick = async () => {
   if (!await ask(tx('Alles löschen, was Needle Drop auf diesem Gerät gespeichert hat?'), { ok: tx('Löschen'), danger: true })) return;
-  try { Object.keys(localStorage).filter(k => k.startsWith('mq.')).forEach(k => localStorage.removeItem(k)); } catch {}
+  // mq.theme und mq.lang gelten für alle Spiele (Design, Sprache) – nicht mitlöschen
+  try { Object.keys(localStorage).filter(k => k.startsWith('mq.') && k !== 'mq.theme' && k !== 'mq.lang').forEach(k => localStorage.removeItem(k)); } catch {}
   Sync.leave(); // vom persönlichen Code trennen, sonst käme beim nächsten Abgleich alles zurück
   location.reload();
 };
 $('#btnResetBest').onclick = async () => {
-  if (!await ask(tx('Alle Rekorde auf diesem Gerät löschen?'), { ok: tx('Löschen'), danger: true })) return;
+  if (!await ask(tx(Sync.status?.().connected ? 'Alle Rekorde löschen – auf all deinen Geräten mit diesem Code?' : 'Alle Rekorde auf diesem Gerät löschen?'), { ok: tx('Löschen'), danger: true })) return;
   try { Object.keys(localStorage).filter(k => k.startsWith('mq.best')).forEach(k => localStorage.removeItem(k)); } catch {}
   Sync.reset('mq.best2.'); // auch auf den anderen verbundenen Geräten
   toast(tx('Rekorde gelöscht'));

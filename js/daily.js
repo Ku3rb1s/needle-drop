@@ -60,10 +60,17 @@ const Daily = (() => {
   }
   const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString(LOC(), { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
 
+  // Bis Mitternacht in Berlin – auch an Tagen der Zeitumstellung (23 bzw. 25 Stunden) richtig
   function msToMidnight() {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
-      .formatToParts(new Date()).map(x => [x.type, +x.value]));
-    return (86400 - (p.hour * 3600 + p.minute * 60 + p.second)) * 1000;
+    const wall = t => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(t)).map(x => [x.type, +x.value]));
+      return { p, ms: Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) }; };
+    const now = Date.now(), w = wall(now), off = w.ms - Math.floor(now / 1000) * 1000;   // Abstand Berlin–UTC jetzt
+    const target = Date.UTC(w.p.year, w.p.month - 1, w.p.day + 1);                       // nächste Mitternacht (Wanduhr)
+    let ms = target - w.ms;
+    const off2 = wall(now + ms).ms - Math.floor((now + ms) / 1000) * 1000;                // Abstand dort (nach einer Umstellung anders)
+    ms -= off2 - off;
+    return Math.max(0, ms);
   }
   const fmtLeft = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return [s / 3600, (s % 3600) / 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); };
 

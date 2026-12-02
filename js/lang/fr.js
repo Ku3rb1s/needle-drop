@@ -373,5 +373,7 @@
     "Aus dem Adventskalender": "Du calendrier de l’Avent",
     // Töne und Vibration (Jukebox)
     "Töne und Vibration stellst du in der Jukebox ein.": "Les sons et la vibration se règlent dans la Jukebox.",
+    "Statistik löschen – auf all deinen Geräten mit diesem Code?": "Effacer les statistiques – sur tous tes appareils avec ce code ?",
+    "Alle Rekorde löschen – auf all deinen Geräten mit diesem Code?": "Effacer tous les records – sur tous tes appareils avec ce code ?",
   },
 };

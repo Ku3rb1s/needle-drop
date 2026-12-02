@@ -374,5 +374,7 @@
     "Aus dem Adventskalender": "From the Advent calendar",
     // Töne und Vibration (Jukebox)
     "Töne und Vibration stellst du in der Jukebox ein.": "You set sounds and vibration in the Jukebox.",
+    "Statistik löschen – auf all deinen Geräten mit diesem Code?": "Delete statistics – on all your devices with this code?",
+    "Alle Rekorde löschen – auf all deinen Geräten mit diesem Code?": "Delete all records – on all your devices with this code?",
   },
 };
