@@ -1,5 +1,5 @@
 /* Needle Drop – Spielablauf und Anzeige */
-const APP_VERSION = '1.16.37', APP_DATE = '02.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
+const APP_VERSION = '1.16.38', APP_DATE = '03.12.2026'; // bei jedem Update erhöhen + CHANGELOG.md ergänzen
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -115,13 +115,15 @@ if (!FX_NAMES[opt.fx]) opt.fx = 'random';
 // Während der Tages-Challenge gelten feste Regeln (für alle gleich), sonst die eigenen Einstellungen
 const DAILY_RULES = { answer: "search", startMode: "start", hintsOn: "on", mode: "standard" };
 const isArtistMode = () => rule('mode') === 'artist';
-const rule = k => (G && G.daily && k in DAILY_RULES) ? DAILY_RULES[k] : opt[k];
-const bestKey = (cat = opt.cat) => `best2.${cat}.${opt.diff}.${opt.count}.${opt.ladder}.${opt.answer}` + (opt.mode === 'standard' ? '' : `.${opt.mode}${opt.mode === 'crazy' ? '.' + opt.fx : ''}`);
+// Antwortart und Startstelle gelten ab Spielbeginn fest (G.fix) – mitten im Spiel umstellen hätte Rekorde unvergleichbar gemacht
+const rule = k => (G && G.daily && k in DAILY_RULES) ? DAILY_RULES[k] : (G?.fix && k in G.fix) ? G.fix[k] : opt[k];
+// Startstelle „Refrain“/„Zufall“ ist leichter bzw. anders – eigener Rekord (Standard „Anfang“ ohne Zusatz, wie bisher)
+const bestKey = (cat = opt.cat) => `best2.${cat}.${opt.diff}.${opt.count}.${opt.ladder}.${opt.answer}` + (opt.mode === 'standard' ? '' : `.${opt.mode}${opt.mode === 'crazy' ? '.' + opt.fx : ''}`) + (opt.startMode === 'start' ? '' : `.${opt.startMode}`);
 const pools = {};
 /* Bestenliste (in der Jukebox): Rekorde je Kategorie und Schwierigkeit – nur mit vergleichbaren Regeln.
    Gemeldet wird von js/sync.js (BOARD.high) aus mq.best2.<kat>.<stufe>.5.classic.search */
 const LB_PAGE = 'https://jukeboxquiz.de/jukebox/#bestenliste=needle-drop/';
-const lbCounts = () => opt.count === 5 && opt.ladder === 'classic' && opt.answer === 'search' && opt.mode === 'standard';
+const lbCounts = () => opt.count === 5 && opt.ladder === 'classic' && opt.answer === 'search' && opt.mode === 'standard' && opt.startMode === 'start';
 let G = null;
 let catTab = null; // gerade offener Kategorie-Reiter auf der Startseite
 
@@ -305,7 +307,7 @@ async function startGame() {
     const cand = pickTracks(pool, opt.diff, opt.count);
     STEPS = LADDERS[opt.ladder] || LADDERS.classic;
     // Rekord-Schlüssel, Bestenlisten-Regeln und Stufe beim Start festhalten – Einstellungen „gelten ab dem nächsten Spiel“
-    G = { cat, cand, pool, next: 0, rounds: [], i: -1, score: 0, n: Math.min(opt.count, cand.length), key: bestKey(cat.id), lb: lbCounts(), diff: opt.diff };
+    G = { cat, cand, pool, next: 0, rounds: [], i: -1, score: 0, n: Math.min(opt.count, cand.length), key: bestKey(cat.id), lb: lbCounts(), diff: opt.diff, fix: { answer: opt.answer, startMode: opt.startMode } };
     setCat(cat.color);
     show('game');
     busy = false;
@@ -559,7 +561,8 @@ const achHave = () => LS.get('ach', {}) || {};
 function checkAch(g) {
   const have = achHave(), rounds = g.rounds.filter(Boolean), won = rounds.filter(r => r.won);
   const st = Sync.view('mq.stats', LS.get('stats', null)) || { games: 0, cats: {} };
-  const all = rounds.length >= g.n && won.length === g.n;
+  const need = g.daily ? 5 : g.n;   // Tages-Challenge: immer alle 5 (fehlen Songs, wäre „Perfekter Tag“ sonst mit 3 von 3 drin)
+  const all = rounds.length >= need && won.length === need;
   const flashes = won.filter(r => STEPS[r.stage] <= 0.1).length;
   const normal = !g.daily, streak = typeof Daily !== 'undefined' ? Daily.streak() : 0;
   const cond = {
@@ -1192,13 +1195,14 @@ sheet.addEventListener('close', () => {
 });
 const segPick = (id, fn) => { $('#' + id).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); renderSettings(); } }; };
 segPick('setCount', v => { opt.count = +v; LS.set('count', opt.count); });
-segPick('setAnswer', v => { opt.answer = v; LS.set('answer', opt.answer); });
+segPick('setAnswer', v => { opt.answer = v; LS.set('answer', opt.answer); if (G && !G.daily && !$('#game').classList.contains('hidden')) toast(tx('Gilt ab dem nächsten Spiel')); });
 $('#setAuto').onchange = e => { opt.auto = e.target.checked; LS.set('auto', opt.auto); renderSettings(); };
 $('#setHints').onchange = e => { opt.hintsOn = e.target.checked ? 'on' : 'off'; LS.set('hintsOn', opt.hintsOn); renderSettings(); };
 $('#setClean').onchange = e => { opt.clean = e.target.checked; LS.set('clean', opt.clean); renderSettings(); };
 $('#setStart').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   opt.startMode = b.dataset.v; LS.set('startMode2', opt.startMode); renderSettings();
+  if (G && !G.daily && !$('#game').classList.contains('hidden')) toast(tx('Gilt ab dem nächsten Spiel'));
 };
 $('#setLadder').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;

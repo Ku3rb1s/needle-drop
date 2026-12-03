@@ -2,6 +2,11 @@
 
 Die Versionsnummer steht in `js/quiz.js` (`APP_VERSION`) und unten in den Einstellungen. In `index.html` bei jedem Update auch `?v=` an CSS/JS-Dateien erhöhen.
 
+## 1.16.38 – 03.12.2026
+- Antwortart und Startstelle gelten ab Spielbeginn (mitten im Spiel umstellen zählt erst im nächsten)
+- Startstelle „Refrain“/„Zufall“: eigener Rekord, zählt nicht für die Bestenliste
+- „Perfekter Tag“ nur mit allen 5 Songs; geteiltes Archiv-Ergebnis ohne heutige Serie
+
 ## 1.16.37 – 02.12.2026
 - Rekord und Bestenliste nutzen die Einstellungen vom Spielstart (Umstellen mitten im Spiel gilt wirklich erst ab dem nächsten)
 - „Alles löschen“ lässt Design und Sprache (gelten für alle Spiele) stehen
